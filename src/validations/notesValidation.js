@@ -41,7 +41,7 @@ export const getAllNotesSchema = {
         'any.only':
           'Tag must be one of: Work, Personal, Meeting, Shopping, Ideas, Travel, Finance, Health, Important, Todo',
       }),
-    search: Joi.string().allow('').messages({
+    search: Joi.string().trim().allow('').messages({
       'string.base': 'Search query must be a string',
     }),
   }),
