@@ -8,7 +8,10 @@ const objectIdValidator = (value, helpers) => {
 
 export const noteIdSchema = {
   [Segments.PARAMS]: Joi.object({
-    noteId: Joi.string().custom(objectIdValidator).required(),
+    noteId: Joi.string().custom(objectIdValidator).required().messages({
+      'string.base': 'Email must be a string',
+      'any.required': 'Email is required',
+    }),
   }),
 };
 
