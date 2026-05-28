@@ -5,7 +5,7 @@ import {
   logoutUser,
   refreshUserSession,
   registerUser,
-} from '../controllers/authControllers.js';
+} from '../controllers/authController.js';
 import {
   loginUserSchema,
   registerUserSchema,
