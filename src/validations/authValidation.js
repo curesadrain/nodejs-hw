@@ -47,8 +47,8 @@ export const resetPasswordSchema = {
       'any.required': 'Password is required',
     }),
     token: Joi.string().required().messages({
-      'string.base': 'Password must be a string',
-      'any.required': 'Password is required',
+      'string.base': 'Token must be a string',
+      'any.required': 'Token is required',
     }),
   }),
 };
