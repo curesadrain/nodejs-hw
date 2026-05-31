@@ -7,7 +7,7 @@ import jwt from 'jsonwebtoken';
 import { User } from '../models/user.js';
 import { createSession, setSessionCookies } from '../services/auth.js';
 import { Session } from '../models/session.js';
-import { sendEmail } from '../utils/sendEmail.js';
+import { sendEmail } from '../utils/sendMail.js';
 
 export const registerUser = async (req, res) => {
   const { email, password } = req.body;
@@ -104,9 +104,9 @@ export const requestResetEmail = async (req, res) => {
   const user = User.findOne({ email });
 
   if (!user) {
-    return res.status(200).json({
-      message: 'If this email exists, a reset link has been sent',
-    });
+    return res
+      .status(200)
+      .json({ message: 'Password reset email sent successfully' });
   }
 
   const resetToken = jwt.sign(
@@ -166,7 +166,5 @@ export const resetPassword = async (req, res) => {
   await User.updateOne({ _id: user._id }, { password: hashedPassword });
   await Session.deleteMany({ userId: user._id });
 
-  res
-    .status(200)
-    .json({ message: 'Password reset successfully. Please log in again.' });
+  res.status(200).json({ message: 'Password reset successfully' });
 };
